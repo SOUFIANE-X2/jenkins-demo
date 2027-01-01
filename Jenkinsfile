@@ -10,11 +10,16 @@ pipeline {
     }
 
     stages {
-        stage('Build') {
-            steps {
-                echo 'Building from GitHub...'
-            }
+        stage('Deploy to Production') {
+    when {
+        expression {
+            params.ENVIRONMENT == 'Production'
         }
+    }
+    steps {
+        echo 'Deploying to Production...'
+    }
+}
 
         stage('Deploy') {
             steps {
