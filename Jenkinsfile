@@ -7,13 +7,7 @@ pipeline {
                 echo 'Building from GitHub...'
             }
         }
-        stage('Build Information') {
-                steps {
-                    echo "Job: ${env.JOB_NAME}"
-                    echo "Build Number: ${env.BUILD_NUMBER}"
-                    echo "Workspace: ${env.WORKSPACE}"
-                }
-            }
+        
         stage('Test') {
             steps {
                 echo 'Running tests...'
@@ -26,7 +20,15 @@ pipeline {
             }
         }
         
-                stage('Deploy') {
+        stage('Build Information') {
+                steps {
+                    echo "Job: ${env.JOB_NAME}"
+                    echo "Build Number: ${env.BUILD_NUMBER}"
+                    echo "Workspace: ${env.WORKSPACE}"
+                }
+        }
+        
+        stage('Deploy') {
             steps {
                 echo 'Deployment completed!'
             }
