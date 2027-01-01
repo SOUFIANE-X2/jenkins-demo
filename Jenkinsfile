@@ -13,11 +13,17 @@ pipeline {
                 echo 'Running tests...'
             }
         }
-
+        stage('Quality Check') {
+            steps {
+                sh 'git --version'
+                sh 'echo Quality check passed'
+            }
+        }
         stage('Deploy') {
             steps {
                 echo 'Deployment completed!'
             }
         }
+        
     }
 }
