@@ -10,6 +10,19 @@ pipeline {
     }
 
     stages {
+        stage('Test Credentials') {
+            steps {
+                withCredentials([
+                    string(
+                        credentialsId: 'my-secret',
+                        variable: 'MY_SECRET'
+                    )
+                ]) {
+                    sh 'test -n "$MY_SECRET" && echo "Credential loaded successfully"'
+                }
+            }
+        }
+
         stage('Deploy to Production') {
             when {
                 expression {
