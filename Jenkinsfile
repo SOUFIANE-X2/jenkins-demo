@@ -11,15 +11,15 @@ pipeline {
 
     stages {
         stage('Deploy to Production') {
-    when {
-        expression {
-            params.ENVIRONMENT == 'Production'
+            when {
+                expression {
+                    params.ENVIRONMENT == 'Production'
+                }
+            }
+            steps {
+                echo 'Deploying to Production...'
+            }
         }
-    }
-    steps {
-        echo 'Deploying to Production...'
-    }
-}
 
         stage('Deploy') {
             steps {
